@@ -166,6 +166,130 @@ const T: &[(&str, &str, &str)] = &[
     ("msg_share_bad", "Could not read the shared link: {err}", "공유 링크를 읽을 수 없습니다: {err}"),
     ("msg_share_ready", "Link ready (copied if your browser allows). The settings live after # and are not sent to any server.", "링크가 준비되었습니다 (브라우저가 허용하면 복사됨). 설정은 # 뒤에 있어 서버로 전송되지 않습니다."),
     ("msg_no_storage", "localStorage unavailable: changes last only for this tab.", "localStorage를 쓸 수 없어 변경 사항은 이 탭에서만 유지됩니다."),
+    // ---- real-setup UI ----
+    ("app_title", "print-fit", "print-fit"),
+    ("tagline_short", "Will it fit after printing?", "출력하면 들어갈까?"),
+    ("tab_parts", "Parts", "부품"),
+    ("tab_calc", "Calculator", "계산기"),
+    ("tab_calcoupon", "Calibrate · coupon", "보정·쿠폰"),
+    ("tab_compare", "Compare", "비교"),
+    ("v_fits", "Slides in", "쏙 끼워짐"),
+    ("v_tight", "Tight", "빡빡함"),
+    ("v_stuck", "Won't go in", "안 들어감"),
+    ("v_loose", "Loose", "헐거움"),
+    ("v_force", "Goes in with force", "힘주면 들어감"),
+    ("use_ok", "Right for {use}", "용도({use})에 딱 맞아요"),
+    ("use_too_tight", "Too tight for {use}", "용도({use})에는 너무 빡빡해요"),
+    ("use_too_loose", "Too loose for {use}", "용도({use})에는 너무 헐거워요"),
+    ("use_press", "Press / fixed", "압입/고정"),
+    ("use_snug", "Snug", "빡빡함"),
+    ("use_slide", "Slide", "슬라이드"),
+    ("use_rotate", "Rotate", "회전"),
+    ("n_hole", "hole", "구멍"),
+    ("n_pin", "pin", "핀"),
+    ("n_slot", "slot", "슬롯"),
+    ("n_tab", "tab", "탭"),
+    ("n_steel", "steel shaft", "쇠축"),
+    ("n_bearing", "bearing bore", "베어링 구멍"),
+    ("n_shaft", "shaft", "축"),
+    ("n_insert", "insert", "인서트"),
+    ("r_ok_press", "After printing they overlap by {i} mm, so pressed in it stays put", "출력하면 {i} mm 겹쳐서 눌러 끼우면 빠지지 않게 고정돼요"),
+    ("r_ok_press0", "There is almost no room, so pressed in it holds firmly", "틈이 거의 없어서 눌러 끼우면 단단히 고정돼요"),
+    ("r_ok_snug", "Only {c} mm of room after printing, so a little push seats it firmly", "출력 후 틈이 {c} mm뿐이라 살짝 힘을 주면 꼭 맞게 들어가요"),
+    ("r_ok_slide", "After printing there is {c} mm of room, so it slides in by hand", "출력 후 틈이 {c} mm라서 손으로 쏙 들어가요"),
+    ("r_ok_rotate", "After printing there is {c} mm of room, so it turns smoothly", "출력 후 틈이 {c} mm라서 부드럽게 돌아가요"),
+    ("r_hole_over", "Your printer makes {hole_i} {loss} mm smaller, so it ends up {i} mm narrower than the {pin}", "프린터가 {hole_i} {loss} mm 작게 뽑아서 {pin}보다 {i} mm 좁아져요"),
+    ("r_hole_little", "Your printer makes {hole_i} {loss} mm smaller, leaving only {c} mm of room", "프린터가 {hole_i} {loss} mm 작게 뽑아서 틈이 {c} mm밖에 안 남아요"),
+    ("r_pin_over", "{pin_i} prints {loss} mm fatter, so it ends up {i} mm wider than the {hole}", "{pin_i} {loss} mm 굵게 출력되어 {hole}보다 {i} mm 커져요"),
+    ("r_pin_little", "{pin_i} prints {loss} mm fatter, leaving only {c} mm of room", "{pin_i} {loss} mm 굵게 출력되어 틈이 {c} mm밖에 안 남아요"),
+    ("r_ef", "The squashed first layers (elephant foot) make the bottom of the {hole} {loss} mm narrower", "첫 레이어가 옆으로 퍼지는 코끼리발 때문에 바닥쪽 {hole} 입구가 {loss} mm 좁아져요"),
+    ("r_droop", "Printed sideways, the {hole} ceiling sags {loss} mm and leaves only {c} mm top to bottom", "가로로 출력한 {hole} 천장이 {loss} mm 처져서 위아래 틈이 {c} mm로 줄어요"),
+    ("r_design_over", "As modelled {pin_i} is already {i} mm wider than the {hole}", "모델링한 치수부터 {pin_i} {hole}보다 {i} mm 커요"),
+    ("r_design_little", "As modelled there is only {c} mm of room", "모델링한 치수에 틈이 {c} mm밖에 없어요"),
+    ("r_loose_hole", "{hole_i} ends up {c} mm bigger than the {pin}, so it wobbles", "{hole_i} {pin}보다 {c} mm 커서 끼우면 흔들려요"),
+    ("r_loose_pin", "{pin_i} ends up {c} mm thinner than the {hole}, so it wobbles", "{pin_i} {hole}보다 {c} mm 가늘어서 끼우면 흔들려요"),
+    ("r_too_free", "{c} mm of room is too much for {use}", "틈이 {c} mm라서 {use} 용도로는 헐거워요"),
+    ("fix_up", "Make {part} {from} → {to} mm", "{part} {from} → {to} mm로 키우세요"),
+    ("fix_down", "Make {part} {from} → {to} mm", "{part} {from} → {to} mm로 줄이세요"),
+    ("fix_ef", "Turn on first-layer elephant-foot compensation {mm} mm", "첫 레이어 코끼리발 보정 {mm} mm 켜기"),
+    ("fix_none", "Print it as is", "이대로 출력하세요"),
+    ("fix_unreachable", "One size change is not enough here. Print a test coupon", "치수 하나로는 맞추기 어려워요. 테스트 쿠폰으로 확인하세요"),
+    ("fix_apply", "Apply", "적용"),
+    ("rec_line", "Recommended ({use}): {c} mm printed · CAD {sizes}", "추천 간극 ({use}): 출력 후 {c} mm · CAD {sizes}"),
+    ("rec_apply", "Use recommended", "추천값 적용"),
+    ("sizes_line", "Printed {hole} {h} mm · {pin} {p} mm · clearance {c} mm", "출력 {hole} {h} mm · {pin} {p} mm · 간극 {c} mm"),
+    ("play", "Insert", "끼워보기"),
+    ("view_persp", "Perspective", "원근"),
+    ("view_top", "Top", "위"),
+    ("view_side", "Side", "옆"),
+    ("view_section", "Section", "단면"),
+    ("magnify", "Magnified section", "확대 단면"),
+    ("undo", "Undo", "되돌리기"),
+    ("redo", "Redo", "다시 실행"),
+    ("grp_presets", "Examples", "예시 구성"),
+    ("grp_process", "Printer", "프린터"),
+    ("grp_material", "Material", "재료"),
+    ("grp_joint", "Joint", "결합 형태"),
+    ("grp_orient", "Hole direction", "구멍 방향"),
+    ("grp_use", "Use", "용도"),
+    ("grp_sizes", "Sizes", "치수"),
+    ("grp_first_layer", "First layer", "첫 레이어"),
+    ("ch_fdm04", "FDM 0.4", "FDM 0.4"),
+    ("ch_fdm06", "FDM 0.6", "FDM 0.6"),
+    ("ch_resin", "Resin MSLA", "레진 MSLA"),
+    ("ch_pla", "PLA", "PLA"),
+    ("ch_petg", "PETG", "PETG"),
+    ("ch_abs", "ABS/ASA", "ABS/ASA"),
+    ("ch_tpu", "TPU", "TPU"),
+    ("ch_std_resin", "Standard resin", "표준 레진"),
+    ("ch_round", "Round pin + hole", "둥근 핀+구멍"),
+    ("ch_square", "Square tab + slot", "사각 탭+슬롯"),
+    ("ch_steel", "Bought steel shaft + printed hole", "기성품 쇠축 + 출력 구멍"),
+    ("ch_bearing", "Bought bearing + printed shaft", "기성품 베어링 + 출력 축"),
+    ("ch_insert", "M3 heat-set insert hole", "M3 열압입 인서트 구멍"),
+    ("ch_vertical", "Vertical", "세로"),
+    ("ch_horizontal", "Horizontal", "가로"),
+    ("ch_ef_comp", "Elephant-foot compensation", "코끼리발 보정"),
+    ("material_note", "Material values are generic approximations (shrink %, hole/pin mm). Your own calibration wins.", "재료 값은 일반적인 근사치입니다 (수축 %, 구멍·핀 mm). 직접 보정한 값이 더 정확해요."),
+    ("in_nominal", "Nominal / bought part (mm)", "공칭 · 기성품 지름 (mm)"),
+    ("in_hole", "CAD hole (mm)", "CAD 구멍 (mm)"),
+    ("in_pin", "CAD pin (mm)", "CAD 핀 (mm)"),
+    ("drag_hint", "Drag the cyan dot (pin) or orange dot (hole) in the scene to resize in 0.05 mm steps.", "장면에서 청록 점(핀)이나 주황 점(구멍)을 바깥쪽으로 끌면 0.05 mm씩 커져요."),
+    ("tbl_cad", "CAD", "CAD"),
+    ("tbl_printed", "Printed", "출력 예상"),
+    ("tbl_ef", "Elephant foot (first layers)", "코끼리발 (첫 레이어)"),
+    ("tbl_droop", "Ceiling droop", "천장 처짐"),
+    ("tbl_clear", "Clearance (narrowest)", "유효 간극 (가장 좁은 곳)"),
+    ("tbl_profile", "Profile: {name} · layer {layer} mm", "사용 프로파일: {name} · 레이어 {layer} mm"),
+    ("lbl_printed", "printed", "출력"),
+    ("lbl_bought", "bought", "기성품"),
+    ("lbl_gap", "gap {g} mm per side", "한쪽 틈 {g} mm"),
+    ("lbl_overlap", "overlap {g} mm per side", "한쪽 겹침 {g} mm"),
+    ("lbl_ef", "elephant foot {v} mm", "코끼리발 {v} mm"),
+    ("lbl_droop", "droop {v} mm", "처짐 {v} mm"),
+    ("lbl_magnified", "gap ×{k}", "틈 ×{k} 확대"),
+    ("pin_a", "Pin this setup as A", "이 구성 A로 고정"),
+    ("unpin_a", "Clear A", "A 해제"),
+    ("cmp_now", "Now", "현재"),
+    ("cmp_delta", "Change", "변화"),
+    ("cmp_verdict", "Verdict", "판정"),
+    ("cmp_hole", "Printed hole", "출력 구멍"),
+    ("cmp_pin", "Printed pin", "출력 핀"),
+    ("cmp_clearance", "Clearance", "간극"),
+    ("cmp_empty", "No A yet. Pin the current setup as A, then change something.", "아직 A가 없어요. 지금 구성을 A로 고정한 뒤 값을 바꿔 보세요."),
+    ("cmp_changes", "Changed: {list}", "바뀐 항목: {list}"),
+    ("fld_process", "printer", "프린터"),
+    ("fld_material", "material", "재료"),
+    ("fld_joint", "joint", "결합 형태"),
+    ("fld_orientation", "hole direction", "구멍 방향"),
+    ("fld_use", "use", "용도"),
+    ("fld_nominal", "nominal", "공칭"),
+    ("fld_hole", "hole", "구멍"),
+    ("fld_pin", "pin", "핀"),
+    ("fld_ef_comp", "elephant-foot compensation", "코끼리발 보정"),
+    ("no_webgl", "WebGL2 is not available: showing a 2D cross-section.", "WebGL2를 쓸 수 없어 2D 단면으로 보여줘요."),
+    ("scene_label", "3D print bed with the printed parts", "출력된 부품이 놓인 3D 프린터 베드"),
+    ("sheet_grip", "Drag to resize the panel", "패널 크기 조절"),
     ("shared_suffix", "(shared)", "(공유됨)"),
     ("copy_suffix", "copy", "복사본"),
 ];
@@ -209,6 +333,45 @@ mod tests {
                 v
             };
             assert_eq!(ph(en), ph(ko), "placeholder mismatch in {k}");
+        }
+    }
+
+    #[test]
+    fn ids_used_by_the_code_exist_in_the_page() {
+        let html = include_str!("../../../index.html");
+        let code = [include_str!("main.rs"), include_str!("setup_ui.rs")].concat();
+        let mut n = 0;
+        for f in [
+            "el(\"",
+            "input(\"",
+            "select(\"",
+            "textarea(\"",
+            "html_el(\"",
+            "on_id(\"",
+            "set_html(\"",
+            "set_msg(\"",
+            "set_text(\"",
+            "set_input_if_idle(\"",
+        ] {
+            for part in code.split(f).skip(1) {
+                let id = part.split('"').next().unwrap();
+                if id.is_empty() || id.contains('{') {
+                    continue;
+                }
+                assert!(html.contains(&format!("id=\"{id}\"")), "missing #{id}");
+                n += 1;
+            }
+        }
+        assert!(n > 60, "{n}");
+        for pane in ["parts", "calc", "calcoupon", "compare"] {
+            assert!(html.contains(&format!("id=\"pane-{pane}\"")));
+            assert!(html.contains(&format!("data-tab=\"{pane}\"")));
+        }
+        for attr in ["data-i18n-title=\"", "data-i18n-aria=\""] {
+            for part in html.split(attr).skip(1) {
+                let key = part.split('"').next().unwrap();
+                assert_ne!(tr(Lang::En, key), "??", "missing key {key}");
+            }
         }
     }
 

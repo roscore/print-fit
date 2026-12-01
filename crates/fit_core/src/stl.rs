@@ -135,9 +135,12 @@ impl Mesh {
     }
 }
 
+/// One parsed STL facet: `(normal, [v0, v1, v2])`.
+pub type Facet = ([f32; 3], [[f32; 3]; 3]);
+
 /// Parse a binary STL back into `(normal, [v0, v1, v2])` per triangle (used for testing and
 /// sanity checks).
-pub fn parse_binary_stl(bytes: &[u8]) -> Option<Vec<([f32; 3], [[f32; 3]; 3])>> {
+pub fn parse_binary_stl(bytes: &[u8]) -> Option<Vec<Facet>> {
     if bytes.len() < 84 {
         return None;
     }

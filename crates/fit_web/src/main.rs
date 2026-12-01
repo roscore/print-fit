@@ -1,8 +1,17 @@
 //! print-fit browser UI: plain `web-sys`, static markup in `index.html`, Rust wires events and
-//! renders results. Everything runs locally; the only persistence is optional localStorage.
+//! renders results. Everything runs locally; the only persistence is optional browser storage
+//! for profiles and the language.
 
+#[allow(dead_code)]
+mod gl;
+mod hud;
 mod i18n;
+#[allow(dead_code)]
+mod math;
 mod render;
+mod setup_ui;
+mod view2d;
+mod view3d;
 
 use std::cell::RefCell;
 
@@ -26,6 +35,16 @@ struct App {
     lang: Lang,
     set: ProfileSet,
     calib: Option<Calibration>,
+    /// The real setup shown in the scene, with undo/redo history.
+    setup: fit_core::Setup,
+    history: Vec<fit_core::Setup>,
+    hist_i: usize,
+    /// Setup before the current handle drag (one undo entry per drag).
+    drag_origin: Option<fit_core::Setup>,
+    /// Pinned comparison setup A.
+    pinned: Option<fit_core::Setup>,
+    view3d: Option<view3d::View3d>,
+    view2d: Option<view2d::View2d>,
 }
 
 thread_local! {
@@ -274,6 +293,23 @@ fn apply_lang(app: &App) {
             }
         }
     }
+    for (attr, target) in [
+        ("data-i18n-title", "title"),
+        ("data-i18n-aria", "aria-label"),
+    ] {
+        if let Ok(nodes) = doc().query_selector_all(&format!("[{attr}]")) {
+            for i in 0..nodes.length() {
+                if let Some(e) = nodes.item(i).and_then(|n| n.dyn_into::<Element>().ok()) {
+                    if let Some(key) = e.get_attribute(attr) {
+                        let _ = e.set_attribute(target, tr(lang, &key));
+                        if target == "title" {
+                            let _ = e.set_attribute("aria-label", tr(lang, &key));
+                        }
+                    }
+                }
+            }
+        }
+    }
     el("lang-toggle").set_text_content(Some(tr(lang.other(), "lang_button")));
 }
 
@@ -436,6 +472,7 @@ fn render_all(app: &mut App) {
         "screw-table",
         &render::screws_html(app.lang, app.set.active_profile()),
     );
+    setup_ui::render_setup(app, setup_ui::Mode::Refresh);
 }
 
 /// Run `f` with the app, then re-render everything.
@@ -478,8 +515,8 @@ fn wire_events() {
                         }
                     }
                 }
-                for sec in ["fit", "calib", "coupon", "screws"] {
-                    html_el(&format!("tab-{sec}")).set_hidden(sec != name);
+                for pane in ["parts", "calc", "calcoupon", "compare"] {
+                    html_el(&format!("pane-{pane}")).set_hidden(pane != name);
                 }
             });
         }
@@ -717,20 +754,31 @@ fn wire_events() {
 }
 
 fn start() -> Result<(), JsValue> {
+    // Korean-first: Korean unless the user switched language before.
     let lang = load(KEY_LANG)
         .map(|c| Lang::from_code(&c))
-        .unwrap_or_else(|| Lang::from_code(&window().navigator().language().unwrap_or_default()));
+        .unwrap_or(Lang::Ko);
     let set = load(KEY_PROFILES)
         .and_then(|s| ProfileSet::from_json(&s).ok())
         .unwrap_or_default();
     APP.with(|cell| {
+        let setup = fit_core::Setup::default();
         *cell.borrow_mut() = Some(App {
             lang,
             set,
             calib: None,
+            setup,
+            history: vec![setup],
+            hist_i: 0,
+            drag_origin: None,
+            pinned: None,
+            view3d: None,
+            view2d: None,
         })
     });
     wire_events();
+    setup_ui::init_views();
+    setup_ui::wire();
     with_app(|app| {
         apply_lang(app);
         handle_fragment(app);
@@ -740,6 +788,8 @@ fn start() -> Result<(), JsValue> {
     });
     html_el("loading").set_hidden(true);
     html_el("app").set_hidden(false);
+    setup_ui::start_loop();
+    with_app(|app| setup_ui::render_setup(app, setup_ui::Mode::Replay));
     Ok(())
 }
 

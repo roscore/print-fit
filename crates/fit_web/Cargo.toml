@@ -21,4 +21,8 @@ features = [
   "File", "FileList", "HtmlAnchorElement", "HtmlButtonElement", "HtmlElement",
   "HtmlInputElement", "HtmlSelectElement", "HtmlTextAreaElement", "HtmlOptionElement",
   "Location", "Navigator", "Node", "NodeList", "Storage", "Url", "Window", "History",
+  "HtmlCanvasElement", "WebGl2RenderingContext", "WebGlBuffer", "WebGlProgram", "WebGlShader",
+  "WebGlUniformLocation", "WebGlVertexArrayObject", "WebGlContextAttributes", "PointerEvent",
+  "MouseEvent", "WheelEvent", "KeyboardEvent", "DomRect", "MediaQueryList", "CssStyleDeclaration",
+  "Performance", "AddEventListenerOptions", "console",
 ]

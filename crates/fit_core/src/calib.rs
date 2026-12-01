@@ -270,8 +270,10 @@ mod tests {
         }];
         let c = derive_compensation(&holes, &[]);
         assert_eq!(c.scale, 1.0);
-        let mut p = Profile::default();
-        p.material_shrink_pct = 0.2;
+        let mut p = Profile {
+            material_shrink_pct: 0.2,
+            ..Profile::default()
+        };
         let pin_before = p.pin_grow_mm;
         c.apply_to(&mut p);
         assert!((p.hole_shrink_mm - 0.25).abs() < 1e-12);
